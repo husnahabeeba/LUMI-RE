@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMIÈRE | Premium Skincare</title>
+    <meta name="description" content="Discover premium skincare for a radiant glow. Lumière offers high-quality facial products for all skin types.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        Free Shipping on Orders Over $50
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">LUMIÈRE</a>
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-icons">
+                <button class="icon-btn search-btn" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <div class="cart-icon-wrapper">
+                    <button class="icon-btn cart-btn" aria-label="Cart">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M6 2L3 6V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H19C19.5304 22 20.0391 21.7893 20.4142 21.4142C20.7893 21.0391 21 20.5304 21 20V6L18 2H6Z"></path>
+                            <path d="M3 6H21"></path>
+                            <path d="M16 10C16 11.0609 15.5786 12.0783 14.8284 12.8284C14.0783 13.5786 13.0609 14 12 14C10.9391 14 9.92172 13.5786 9.17157 12.8284C8.42143 12.0783 8 11.0609 8 10"></path>
+                        </svg>
+                        <span class="cart-count">0</span>
+                    </button>
+                    <!-- Mini Cart Dropdown -->
+                    <div class="mini-cart hidden" id="miniCart">
+                        <div class="mini-cart-header">
+                            <h4>Your Bag</h4>
+                            <button id="closeMiniCart">&times;</button>
+                        </div>
+                        <div class="mini-cart-items" id="miniCartItems">
+                            <!-- Items set via JS -->
+                            <p class="empty-msg">Your bag is empty.</p>
+                        </div>
+                        <div class="mini-cart-footer">
+                            <div class="subtotal">
+                                <span>Subtotal</span>
+                                <span id="cartSubtotal">$0.00</span>
+                            </div>
+                            <button class="btn btn-primary btn-block">Checkout</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="icon-btn mobile-menu-btn" aria-label="Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay">
+        <button class="close-menu-btn">&times;</button>
+        <div class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content fade-in-up">
+            <span class="eyebrow">Pure & Potent</span>
+            <h1>Reveal Your Natural Radiance</h1>
+            <p>Clinically effective skincare powered by nature's finest ingredients.</p>
+            <div class="hero-btns">
+                <a href="shop.html" class="btn btn-primary">Shop Collection</a>
+                <a href="about.html" class="btn btn-outline">Our Philosophy</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured Products -->
+    <section class="section featured-products">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Best Sellers</h2>
+                <p>Loved by skin, backed by science.</p>
+            </div>
+            <!-- Product Grid populated by JS for reusability, but we'll put static ones here for first print if JS fails or for SEO in a real app, 
+                 but for this task we'll use JS to inject them to demonstrate dynamic loading as requested in the plan -->
+            <div class="product-grid" id="featuredGrid">
+                <!-- Loading State -->
+                <div class="loading-spinner"></div>
+            </div>
+            <div class="text-center mt-50">
+                <a href="shop.html" class="btn btn-secondary">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Values -->
+    <section class="section values-section bg-soft">
+        <div class="container">
+            <div class="values-grid">
+                <div class="value-item text-center">
+                    <div class="value-icon">🌿</div>
+                    <h3>Clean Ingredients</h3>
+                    <p>Free from parabens, sulfates, and artificial fragrances.</p>
+                </div>
+                <div class="value-item text-center">
+                    <div class="value-icon">🐰</div>
+                    <h3>Cruelty Free</h3>
+                    <p>Never tested on animals. Ethical beauty always.</p>
+                </div>
+                <div class="value-item text-center">
+                    <div class="value-icon">♻️</div>
+                    <h3>Sustainable</h3>
+                    <p>Eco-friendly packaging and responsible sourcing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image + Text Section -->
+    <section class="section split-section">
+        <div class="split-image">
+            <img src="https://images.unsplash.com/photo-1556228720-19875c4b8408?auto=format&fit=crop&q=80&w=1000" alt="Skincare Texture">
+        </div>
+        <div class="split-content">
+            <div class="content-wrapper">
+                <h2>The Art of Self Care</h2>
+                <p>We believe skincare is more than a routine—it's a ritual. Our formulas are designed to provide a sensory experience that calms the mind while transforming the skin.</p>
+                <a href="about.html" class="btn-link">Read Our Story &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section newsletter-section">
+        <div class="container text-center">
+            <h2>Join the Inner Circle</h2>
+            <p>Subscribe for exclusive access to new launches and expert skincare tips.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">LUMIÈRE</a>
+                <p>Premium skincare for the modern minimalist.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a href="shop.html">All Products</a>
+                <a href="shop.html?cat=serums">Serums</a>
+                <a href="shop.html?cat=moisturizers">Moisturizers</a>
+                <a href="shop.html?cat=kits">Bundles</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="#">Sustainability</a>
+                <a href="contact.html">Contact</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Shipping & Returns</a>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 Lumière Skincare. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

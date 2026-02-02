@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop All | LUMIÈRE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Shop Specific Styles */
+        .page-header {
+            padding: 8rem 0 4rem;
+            text-align: center;
+            background-color: var(--color-bg);
+        }
+
+        .shop-layout {
+            display: flex;
+            gap: var(--spacing-lg);
+            padding-bottom: var(--spacing-xl);
+        }
+
+        .filters {
+            width: 250px;
+            flex-shrink: 0;
+            display: none;
+            /* Hidden on mobile initially */
+        }
+
+        .filter-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            display: block;
+        }
+
+        .filter-list {
+            list-style: none;
+        }
+
+        .filter-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .filter-list a {
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+
+        .filter-list a:hover {
+            color: var(--color-primary);
+        }
+
+        .shop-grid-container {
+            flex: 1;
+        }
+
+        @media (min-width: 900px) {
+            .filters {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar (Same as Index) -->
+    <div class="announcement-bar">Free Shipping on Orders Over $50</div>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">LUMIÈRE</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html" class="active">Shop</a>
+                <a href="about.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-icons">
+                <button class="icon-btn search-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg></button>
+                <div class="cart-icon-wrapper">
+                    <button class="icon-btn cart-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path
+                                d="M6 2L3 6V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H19C19.5304 22 20.0391 21.7893 20.4142 21.4142C20.7893 21.0391 21 20.5304 21 20V6L18 2H6Z">
+                            </path>
+                            <path d="M3 6H21"></path>
+                            <path
+                                d="M16 10C16 11.0609 15.5786 12.0783 14.8284 12.8284C14.0783 13.5786 13.0609 14 12 14C10.9391 14 9.92172 13.5786 9.17157 12.8284C8.42143 12.0783 8 11.0609 8 10">
+                            </path>
+                        </svg>
+                        <span class="cart-count">0</span>
+                    </button>
+                    <!-- Mini Cart -->
+                    <div class="mini-cart hidden" id="miniCart">
+                        <div class="mini-cart-header">
+                            <h4>Your Bag</h4><button id="closeMiniCart">&times;</button>
+                        </div>
+                        <div class="mini-cart-items" id="miniCartItems">
+                            <p class="empty-msg">Your bag is empty.</p>
+                        </div>
+                        <div class="mini-cart-footer">
+                            <div class="subtotal"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+                            <button class="btn btn-primary btn-block">Checkout</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="icon-btn mobile-menu-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-menu-overlay"><button class="close-menu-btn">&times;</button>
+        <div class="mobile-nav-links"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">Our
+                Story</a><a href="contact.html">Contact</a></div>
+    </div>
+
+    <!-- Page Header -->
+    <header class="page-header container fade-in-up">
+        <h1>Shop Collection</h1>
+        <p>Curated essentials for your daily ritual.</p>
+    </header>
+
+    <!-- Shop Content -->
+    <section class="container shop-layout">
+        <aside class="filters">
+            <div class="filter-group">
+                <span class="filter-title">Category</span>
+                <ul class="filter-list">
+                    <li><a href="#">View All</a></li>
+                    <li><a href="#">Serums</a></li>
+                    <li><a href="#">Moisturizers</a></li>
+                    <li><a href="#">Cleansers</a></li>
+                    <li><a href="#">Oils</a></li>
+                </ul>
+            </div>
+            <div class="filter-group">
+                <span class="filter-title">Skin Concern</span>
+                <ul class="filter-list">
+                    <li><a href="#">Dryness</a></li>
+                    <li><a href="#">Anti-Aging</a></li>
+                    <li><a href="#">Acne & Blemishes</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="shop-grid-container">
+            <div class="product-grid" id="shopGrid">
+                <!-- Rendered by JS -->
+            </div>
+        </main>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand"><a href="#" class="logo">LUMIÈRE</a>
+                <p>Premium skincare for the modern minimalist.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4><a href="shop.html">All Products</a><a href="#">Serums</a><a href="#">Moisturizers</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 Lumière Skincare. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
